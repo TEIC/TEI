@@ -137,10 +137,12 @@
   <xsl:template name="preTables">
     <h1 xsl:expand-text="yes">Namespaces in {$inputFileName}</h1>
     <p>Collection of all namespace nodes, namespaces declared on
-    <tt>&lt;sch:ns></tt> elements, and namespaces declared on TEI
-    tagset documentation elements found in the input document. See
-    colophon (below tables) for version information. Click on a column
-    header to sort by that field.</p>
+    <tt>&lt;sch:ns></tt> elements, and namespaces declared on the
+    <tt>@ns</tt> attributes of <tt>&lt;attDef></tt>,
+    <tt>&lt;elementSpec></tt>, and <tt>&lt;schemaSpec></tt> elements
+    found in the input document. See colophon (below tables) for
+    version information. Click on a column header to sort by that
+    field.</p>
     <p>Columns:</p>
     <dl>
       <dt>seq #</dt>
