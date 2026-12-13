@@ -1465,32 +1465,35 @@ them cannot be mapped to a pre-existing specialized element.</item>
 <p>In such situations, both specialized and generic (<ident type="class">model.pLike</ident>) elements may be combined in a single <gi>physDesc</gi>.
 Note however that all generic elements given must precede the first specialized
 element in the description. Thus the following is valid:
-<egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="msph-egXML-ma">
-<physDesc>
-<p>Generic descriptive prose...</p>
-<!-- other generic elements here -->
-<objectDesc form="codex">
-<!-- ... -->
-</objectDesc>
-<!-- other specific elements here -->
-</physDesc></egXML>
- but neither of the following is valid:
-<egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="msph-egXML-ws">
-&lt;physDesc&gt;
-&lt;objectDesc form="codex"&gt; 
-&lt;!-- ... --&gt;
-&lt;/objectDesc&gt;
-&lt;p&gt;Generic descriptive prose...&lt;/p&gt;
-&lt;/physDesc&gt;</egXML>
-<egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="msph-egXML-mp">
-&lt;physDesc&gt;
-&lt;objectDesc form="codex"&gt; 
-  &lt;!-- ... --&gt;
-&lt;/objectDesc&gt;
-&lt;p&gt;Generic descriptive prose...&lt;/p&gt;
-&lt;!-- other specific elements here --&gt;
-&lt;/physDesc&gt;</egXML>
- The order in which specific elements may appear is also constrained by the
+<egXML valid="true" xmlns="http://www.tei-c.org/ns/Examples" xml:id="msph-egXML-ma">
+  <physDesc>
+    <p>Generic descriptive prose...</p>
+    <!-- other generic elements here -->
+    <objectDesc form="codex">
+      <!-- ... -->
+    </objectDesc>
+    <!-- other specific elements here -->
+  </physDesc>
+</egXML>
+but neither of the following is valid:
+<egXML valid="false" xmlns="http://www.tei-c.org/ns/Examples" xml:id="msph-egXML-ws">
+  <physDesc>
+    <objectDesc form="codex"> 
+      <!-- ... -->
+    </objectDesc>
+    <p>Generic descriptive prose...</p>
+  </physDesc>
+</egXML>
+<egXML valid="false" xmlns="http://www.tei-c.org/ns/Examples" xml:id="msph-egXML-mp">
+  <physDesc>
+    <objectDesc form="codex"> 
+      <!-- ... -->
+    </objectDesc>
+    <p>Generic descriptive prose...</p>
+    <!-- other specific elements here -->
+  </physDesc>
+</egXML>
+The order in which specific elements may appear is also constrained by the
 content model; again this is for simplicity of processing. They may of course be
 processed or displayed in any desired order, but for ease of validation, they
 must be given in the order specified below.</p>

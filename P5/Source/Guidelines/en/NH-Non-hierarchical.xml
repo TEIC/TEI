@@ -625,66 +625,68 @@ psychiatrist.</said></l>
         <att>xml:id</att> values on <gi>w</gi> to provide targets for
         <gi>xi:include</gi><note place="bottom">A fake namespace is
         given for XInclude here, to avoid the markup being interpreted
-        literally during processing.</note>: <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="NHSO-egXML-ss" source="#NH-eg-01">
-                <l>
-                    <w xml:id="w001">Scorn</w>
-                    <w xml:id="w002">not</w>
-                    <w xml:id="w003">the</w>
-                    <w xml:id="w004">sonnet</w>; <w xml:id="w005">critic</w>, <w xml:id="w006">you</w>
-                    <w xml:id="w007">have</w>
-                    <w xml:id="w008">frowned</w>, </l>
-                <l>
-                    <w xml:id="w009">Mindless</w>
-                    <w xml:id="w010">of</w>
-                    <w xml:id="w011">its</w>
-                    <w xml:id="w012">just</w>
-                    <w xml:id="w013">honours</w>; <w xml:id="w014">with</w>
-                    <w xml:id="w015">this</w>
-                    <w xml:id="w016">key</w>
-                </l>
-                <l>
-                    <w xml:id="w017">Shakespeare</w>
-                    <w xml:id="w018">unlocked</w>
-                    <w xml:id="w019">his</w>
-                    <w xml:id="w020">heart</w>; <w xml:id="w021">the</w>
-                    <w xml:id="w022">melody</w>
-                </l>
-                <l>
-                    <w xml:id="w023">Of</w>
-                    <w xml:id="w024">this</w>
-                    <w xml:id="w025">small</w>
-                    <w xml:id="w026">lute</w>
-                    <w xml:id="w027">gave</w>
-                    <w xml:id="w028">ease</w>
-                    <w xml:id="w029">to</w>
-                    <w xml:id="w030">Petrarch's</w>
-                    <w xml:id="w031">wound</w>. </l>
+        literally during processing.</note>:
+        <!-- See note [ss] below. -->
+        <egXML xmlns="http://www.tei-c.org/ns/Examples" xml:id="NHSO-egXML-ss" source="#NH-eg-01">
+          <l>
+            <w xml:id="w001">Scorn</w>
+            <w xml:id="w002">not</w>
+            <w xml:id="w003">the</w>
+            <w xml:id="w004">sonnet</w>; <w xml:id="w005">critic</w>, <w xml:id="w006">you</w>
+            <w xml:id="w007">have</w>
+          <w xml:id="w008">frowned</w>, </l>
+          <l>
+            <w xml:id="w009">Mindless</w>
+            <w xml:id="w010">of</w>
+            <w xml:id="w011">its</w>
+            <w xml:id="w012">just</w>
+            <w xml:id="w013">honours</w>; <w xml:id="w014">with</w>
+            <w xml:id="w015">this</w>
+            <w xml:id="w016">key</w>
+          </l>
+          <l>
+            <w xml:id="w017">Shakespeare</w>
+            <w xml:id="w018">unlocked</w>
+            <w xml:id="w019">his</w>
+            <w xml:id="w020">heart</w>; <w xml:id="w021">the</w>
+            <w xml:id="w022">melody</w>
+          </l>
+          <l>
+            <w xml:id="w023">Of</w>
+            <w xml:id="w024">this</w>
+            <w xml:id="w025">small</w>
+            <w xml:id="w026">lute</w>
+            <w xml:id="w027">gave</w>
+            <w xml:id="w028">ease</w>
+            <w xml:id="w029">to</w>
+            <w xml:id="w030">Petrarch's</w>
+            <w xml:id="w031">wound</w>.
+          </l>
 
-<!-- elsewhere in the current document -->
+          <!-- elsewhere in the current document -->
 
-
-&lt;p xmlns:xi="http://www.w3.org/2001/XInclude"&gt; 
-  &lt;seg&gt;
-    &lt;xi:include xpointer="range(element(w001),element(w004))"/&gt;
-  &lt;/seg&gt;
-  &lt;seg&gt;
-    &lt;xi:include xpointer="range(element(w005),element(w013))"/&gt;
-  &lt;/seg&gt;
-  &lt;seg&gt;
-    &lt;xi:include xpointer="range(element(w014),element(w020))"/&gt;
-  &lt;/seg&gt;
-  &lt;seg&gt;
-    &lt;xi:include xpointer="range(element(w021),element(w031))"/&gt;
-  &lt;/seg&gt;
-&lt;/p&gt;
-
-            </egXML>
-
-  Note that the layer that uses XInclude to build another hierarchy
-  might well be in another document, in which case the value of <att scheme="HTML">href</att> of <gi>xi:xinclude</gi> would need to be
-  the URL of the document that contains the base layer, in this case
-  the <gi>w</gi> elements.
-        </p>
+          &lt;p xmlns:xi="http://www.w3.org/2001/XInclude"> 
+            &lt;seg>
+              &lt;xi:include xpointer="range(element(w001),element(w004))"/>
+            &lt;/seg>
+            &lt;seg>
+              &lt;xi:include xpointer="range(element(w005),element(w013))"/>
+            &lt;/seg>
+            &lt;seg>
+              &lt;xi:include xpointer="range(element(w014),element(w020))"/>
+            &lt;/seg>
+            &lt;seg>
+              &lt;xi:include xpointer="range(element(w021),element(w031))"/>
+            &lt;/seg>
+          &lt;/p>
+        </egXML>
+        <!-- [ss] Note: The above passage needs to be escaped (with entity
+             references or CDATA marked section) because we do not want the
+             XInclude to be processed as XInclude. -->
+        Note that the layer that uses XInclude to build another hierarchy
+        might well be in another document, in which case the value of <att scheme="HTML">href</att> of <gi>xi:xinclude</gi> would need to be
+        the URL of the document that contains the base layer, in this case
+        the <gi>w</gi> elements.</p>
 
         <p>This is very similar to the use of <gi>join</gi> discussed
         above. The main advantages of the stand-off method are that it
