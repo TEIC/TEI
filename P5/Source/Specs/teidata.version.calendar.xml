@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- © TEI Consortium. Dual-licensed under CC-by and BSD2 licenses; see the file COPYING.txt for details. -->
+<?xml-model href="https://jenkins.tei-c.org/job/TEIP5-dev/lastSuccessfulBuild/artifact/P5/release/xml/tei/odd/p5.nvdl" type="application/xml" schematypens="http://purl.oclc.org/dsdl/nvdl/ns/structure/1.0"?>
+<dataSpec xmlns="http://www.tei-c.org/ns/1.0" module="tei" ident="teidata.version.calendar">
+  <desc versionDate="2026-12-16" xml:lang="en">defines the range of values which may be used as a calendar-based version number per the <ref target="#BIB_calVer">Calendar Versioning</ref> convention.</desc>
+  <content>
+    <alternate>
+      <!--
+          CalVer components, expressed as W3C regular expressions:
+          YYYY     = [123][0-9]{3}
+          YY       = [1-9][0-9][0-9]?
+          0Y       = (: mis-defined on specification page? :) (: unused on spec page :)
+          M        = 1[012]?|[2-9]
+          0M       = 0[1-9]|1[0-2]
+          W        = 1-9|[1-4][0-9]|5[0-3] (: unused on spec page :)
+          0W       = 0[1-9]|[2-4][0-9]|5[0-3] (: unused on spec page :)
+          D        = 1-9|[12][0-9]|3[01]
+          0D       = 0[1-9]|[12][0-9]|3[01]
+          MINOR    = [1-9][0-9]*
+          MICRO    = [1-9][0-9]*
+          MODIFIER = (\p{L}|\p{N})+ (: seems the only one in use is “acacia” :)
+
+          Additional components herein, expressed as W3C regular expressions:
+          HH       = [01][0-9]|2[0-3]
+          MM       = [0-5][0-9]
+          SS       = [0-5][0-9]|60 (: "60" for leap seconds :)
+          FRAC     = [0-9]+          
+      -->
+      <dataRef name="string" xml:id="calVer.ISO8601" n="YYYY, YYYY-0M, YYYY-0M-0D, YYYY-0M 0DTHH, YYYY-0M-0DTHH:MM, YYYY-0M-0DTHH:MM:SS, or YYYY-0M-0DTHH:MM:SS.FRAC"
+               restriction="[123][0-9]{3}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3])(:[0-5][0-9](:([0-5][0-9]|60)(\.([0-9]+))?)?)?)?)?)?"/> <!-- ‡ -->
+      <dataRef name="string" xml:id="calVer.Ubuntu" n="YY.0M[.MICRO]"
+               restriction="[1-9][0-9][0-9]?\.(0[1-9]|1[0-2])(\.[1-9][0-9]*)?"/>
+      <dataRef name="string" xml:id="calVer.Apple" n="YY.MINOR"
+               restriction="[1-9][0-9][0-9]?\.[1-9][0-9]*"/> <!-- YY is offset by one -->
+      <dataRef name="string" xml:id="calVer.NVIDIA_or_Twisted" n="YY.M.MICRO"
+               restriction="[1-9][0-9][0-9]?\.(1[012]?|[2-9])(\.[1-9][0-9]*)?"/>
+      <dataRef name="string" xml:id="calVer.yt-dlp" n="YYYY.0M.0D[.MICRO]"
+               restriction="[123][0-9]{3}\.0[1-9]|1[0-2]\.0[1-9]|[12][0-9]|3[01](\.[1-9][0-9]*)?"/> <!-- ‡ -->
+      <dataRef name="string" xml:id="calVer.IANA-Olson" n="YYYY[a-z]+"
+               restriction="[123][0-9]{3}[a-z]+"/>
+      <dataRef name="string" xml:id="calVer.boltons" n="YY.MINOR.MICRO"
+               restriction="[1-9][0-9][0-9]?\.([1-9][0-9]*).([1-9][0-9]*)"/>
+      <dataRef name="string" xml:id="calVer.certifi" n="YYYY.0M.0D"
+               restriction="[123][0-9]{3}\.0[1-9]|1[0-2]\.0[1-9]|[12][0-9]|3[01]"/> <!-- ‡ -->
+      <dataRef name="string" xml:id="calVer.CockroachDB_or_pip" n="YY.MINOR.MICRO"
+               restriction="[1-9][0-9][0-9]?\.([1-9][0-9]*)\.([1-9][0-9]*)"/>
+      <dataRef name="string" xml:id="calVer.fusefs-ntfs" n="YYYY.M.D_MICRO"
+               restriction="[123][0-9]{3}\.(1[012]?|[2-9])\.(1-9|[12][0-9]|3[01])_([1-9][0-9]*)"/> <!-- ‡ -->
+      <dataRef name="string" xml:id="calVer.Home_Assistant" n="YYYY.M.MICRO"
+               restriction="[123][0-9]{3}\.1[012]?|[2-9]\.[1-9][0-9]*"/>
+      <dataRef name="string" xml:id="calVer.JetBrains_IDEs" n="YYYY.MINOR.MICRO"
+               restriction="[123][0-9]{3}\.([1-9][0-9]*)\.([1-9][0-9]*)"/>
+      <dataRef name="string" xml:id="calVer.LibreOffice" n="YY.M"
+               restriction="[1-9][0-9][0-9]?\.(1[012]?|[2-9])"/>
+      <dataRef name="string" xml:id="calVer.OpenSCAD" n="YYYY.0M"
+               restriction="[123][0-9]{3}\.(0[1-9]|1[0-2])"/>
+      <dataRef name="string" xml:id="calVer.Stripes_API" n="YYYY-M-D"
+               restriction="[123][0-9]{3}-(1[012]?|[2-9])-(1-9|[12][0-9]|3[01])\.(\p{L}|\p{N})+"/> <!-- ‡ -->
+    </alternate>
+  </content>
+  <remarks versionDate="2026-12-16" xml:lang="en" ident="teidata.version.calendar-remarks">
+    <p>Values of this datatype should follow the rules established by
+    the <ref target="#BIB_calVer">Calendar Versioning</ref>
+    convention. The restrictions herein are based on its 2026-09-11
+    version.</p>
+    <p>The restrictions that include the day-of-the-month consider
+    <val>31</val> as the maximum number of days for <emph>all</emph>
+    months. Thus they will allow <val>2026-06-31</val> as valid, even
+    though June has only 30 days. Furthermore, these restrictions do
+    not know about leap years. Thus they will allow
+    <val>2025-02-29</val> even though February of 2025 had only 28
+    days. Lastly, the ISO8601 restriction allows a positive leap
+    second on any minute, even though they only occur during the last
+    minute of the last day of June or December. Thus
+    <val>2026-12-16T16:33:60</val> is incorrectly flagged as
+    valid.</p>
+  </remarks>
+</dataSpec>
