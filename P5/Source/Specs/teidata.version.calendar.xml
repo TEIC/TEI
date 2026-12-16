@@ -26,45 +26,36 @@
           SS       = [0-5][0-9]|60 (: "60" for leap seconds :)
           FRAC     = [0-9]+          
       -->
-      <!-- ISO 8601 = YYYY, YYYY-0M, YYYY-0M-0D, YYYY-0M 0DTHH, YYYY-0M-0DTHH:MM, YYYY-0M-0DTHH:MM:SS, or YYYY-0M-0DTHH:MM:SS.FRAC -->
-      <dataRef name="string" restriction="[123][0-9]{3}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3])(:[0-5][0-9](:([0-5][0-9]|60)(\.([0-9]+))?)?)?)?)?)?"/> <!-- ‡ -->
-      <!-- Ubuntu = YY.0M[.MICRO], although spec incorrectly says “YY.0M.MICRO” -->
-      <dataRef name="string" restriction="[1-9][0-9][0-9]?\.(0[1-9]|1[0-2])(\.[1-9][0-9]*)?"/>
-      <!-- Apple = YY.MINOR -->
-      <dataRef name="string" restriction="[1-9][0-9][0-9]?\.[1-9][0-9]*"/> <!-- YY is offset by one -->
-      <!-- NVIDIA = YY.M.MICRO -->
-      <!-- Twisted = YY.M.MICRO -->
-      <dataRef name="string" restriction="[1-9][0-9][0-9]?\.(1[012]?|[2-9])(\.[1-9][0-9]*)?"/>
-      <!-- yt-dlp = YYYY.0M.0D[.MICRO] (née youtube-dl) -->
-      <dataRef name="string" restriction="[123][0-9]{3}\.0[1-9]|1[0-2]\.0[1-9]|[12][0-9]|3[01](\.[1-9][0-9]*)?"/> <!-- ‡ -->
-      <!-- The IANA/Olson timezone database = YYYY[a-z]+ -->
-      <dataRef name="string" restriction="[123][0-9]{3}[a-z]+"/>
-      <!-- boltons = YY.MINOR.MICRO -->
-      <dataRef name="string" restriction="[1-9][0-9][0-9]?\.([1-9][0-9]*).([1-9][0-9]*)"/>
-      <!-- certifi = YYYY.0M.0D -->
-      <dataRef name="string" restriction="[123][0-9]{3}\.0[1-9]|1[0-2]\.0[1-9]|[12][0-9]|3[01]"/> <!-- ‡ -->
-      <!-- CockroachDB = YY.MINOR.MICRO -->
-      <dataRef name="string" restriction="[1-9][0-9][0-9]?\.([1-9][0-9]*)\.([1-9][0-9]*)"/>
-      <!-- fusefs-ntfs = YYYY.M.D_MICRO -->
-      <dataRef name="string" restriction="[123][0-9]{3}\.(1[012]?|[2-9])\.(1-9|[12][0-9]|3[01])_([1-9][0-9]*)"/> <!-- ‡ -->
-      <!-- Home Assistant = YYYY.M.MICRO -->
-      <dataRef name="string" restriction="[123][0-9]{3}\.1[012]?|[2-9]\.[1-9][0-9]*"/>
-      <!-- JetBrains IDEs = YYYY.MINOR.MICRO -->
-      <dataRef name="string" restriction="[123][0-9]{3}\.([1-9][0-9]*)\.([1-9][0-9]*)"/>
-      <!-- LibreOffice = YY.M -->
-      <dataRef name="string" restriction="[1-9][0-9][0-9]?\.(1[012]?|[2-9])"/>
-      <!-- OpenSCAD = YYYY.0M -->
-      <dataRef name="string" restriction="[123][0-9]{3}\.(0[1-9]|1[0-2])"/>
-      <!-- pip = YY.MINOR.MICRO -->
-      <!-- Same as CockroachDB, above -->
-      <!-- Stripe’s API = YYYY-M-D -->
-      <dataRef name="string" restriction="[123][0-9]{3}-(1[012]?|[2-9])-(1-9|[12][0-9]|3[01])\.(\p{L}|\p{N})+"/> <!-- ‡ -->
-      <!--
-          Note: Above regexps marked with ‡ do not check that proper
-          maximum number of of days goes with any given month, nor do
-          they know about leap years. Thus they consider "2026-06-31"
-          and "2025-02-29" valid even though they are not valid dates.
-      -->
+      <dataRef name="string" xml:id="calVer.ISO8601" n="YYYY, YYYY-0M, YYYY-0M-0D, YYYY-0M 0DTHH, YYYY-0M-0DTHH:MM, YYYY-0M-0DTHH:MM:SS, or YYYY-0M-0DTHH:MM:SS.FRAC"
+               restriction="[123][0-9]{3}(-(0[1-9]|1[0-2])(-(0[1-9]|[12][0-9]|3[01])(T([01][0-9]|2[0-3])(:[0-5][0-9](:([0-5][0-9]|60)(\.([0-9]+))?)?)?)?)?)?"/> <!-- ‡ -->
+      <dataRef name="string" xml:id="calVer.Ubuntu" n="YY.0M[.MICRO]"
+               restriction="[1-9][0-9][0-9]?\.(0[1-9]|1[0-2])(\.[1-9][0-9]*)?"/>
+      <dataRef name="string" xml:id="calVer.Apple" n="YY.MINOR"
+               restriction="[1-9][0-9][0-9]?\.[1-9][0-9]*"/> <!-- YY is offset by one -->
+      <dataRef name="string" xml:id="calVer.NVIDIA_or_Twisted" n="YY.M.MICRO"
+               restriction="[1-9][0-9][0-9]?\.(1[012]?|[2-9])(\.[1-9][0-9]*)?"/>
+      <dataRef name="string" xml:id="calVer.yt-dlp" n="YYYY.0M.0D[.MICRO]"
+               restriction="[123][0-9]{3}\.0[1-9]|1[0-2]\.0[1-9]|[12][0-9]|3[01](\.[1-9][0-9]*)?"/> <!-- ‡ -->
+      <dataRef name="string" xml:id="calVer.IANA-Olson" n="YYYY[a-z]+"
+               restriction="[123][0-9]{3}[a-z]+"/>
+      <dataRef name="string" xml:id="calVer.boltons" n="YY.MINOR.MICRO"
+               restriction="[1-9][0-9][0-9]?\.([1-9][0-9]*).([1-9][0-9]*)"/>
+      <dataRef name="string" xml:id="calVer.certifi" n="YYYY.0M.0D"
+               restriction="[123][0-9]{3}\.0[1-9]|1[0-2]\.0[1-9]|[12][0-9]|3[01]"/> <!-- ‡ -->
+      <dataRef name="string" xml:id="calVer.CockroachDB_or_pip" n="YY.MINOR.MICRO"
+               restriction="[1-9][0-9][0-9]?\.([1-9][0-9]*)\.([1-9][0-9]*)"/>
+      <dataRef name="string" xml:id="calVer.fusefs-ntfs" n="YYYY.M.D_MICRO"
+               restriction="[123][0-9]{3}\.(1[012]?|[2-9])\.(1-9|[12][0-9]|3[01])_([1-9][0-9]*)"/> <!-- ‡ -->
+      <dataRef name="string" xml:id="calVer.Home_Assistant" n="YYYY.M.MICRO"
+               restriction="[123][0-9]{3}\.1[012]?|[2-9]\.[1-9][0-9]*"/>
+      <dataRef name="string" xml:id="calVer.JetBrains_IDEs" n="YYYY.MINOR.MICRO"
+               restriction="[123][0-9]{3}\.([1-9][0-9]*)\.([1-9][0-9]*)"/>
+      <dataRef name="string" xml:id="calVer.LibreOffice" n="YY.M"
+               restriction="[1-9][0-9][0-9]?\.(1[012]?|[2-9])"/>
+      <dataRef name="string" xml:id="calVer.OpenSCAD" n="YYYY.0M"
+               restriction="[123][0-9]{3}\.(0[1-9]|1[0-2])"/>
+      <dataRef name="string" xml:id="calVer.Stripes_API" n="YYYY-M-D"
+               restriction="[123][0-9]{3}-(1[012]?|[2-9])-(1-9|[12][0-9]|3[01])\.(\p{L}|\p{N})+"/> <!-- ‡ -->
     </alternate>
   </content>
   <remarks versionDate="2026-12-16" xml:lang="en" ident="teidata.version.calendar-remarks">
@@ -72,5 +63,16 @@
     the <ref target="#BIB_calVer">Calendar Versioning</ref>
     convention. The restrictions herein are based on its 2026-09-11
     version.</p>
+    <p>The restrictions that include the day-of-the-month consider
+    <val>31</val> as the maximum number of days for <emph>all</emph>
+    months. Thus they will allow <val>2026-06-31</val> as valid, even
+    though June has only 30 days. Furthermore, these restrictions do
+    not know about leap years. Thus they will allow
+    <val>2025-02-29</val> even though February of 2025 had only 28
+    days. Lastly, the ISO8601 restriction allows a positive leap
+    second on any minute, even though they only occur during the last
+    minute of the last day of June or December. Thus
+    <val>2026-12-16T16:33:60</val> is incorrectly flagged as
+    valid.</p>
   </remarks>
 </dataSpec>
