@@ -8,7 +8,7 @@
   <gloss versionDate="2009-04-17" xml:lang="fr">frise chronologique</gloss>
   <gloss versionDate="2007-05-04" xml:lang="es">escala temporal</gloss>
   <gloss versionDate="2007-01-21" xml:lang="it">scala temporale</gloss>
-  <desc versionDate="2005-01-14" xml:lang="en">provides a set of ordered points in time which can be linked to elements of a spoken text to create a temporal alignment of that text.</desc>
+  <desc versionDate="2026-12-28" xml:lang="en">provides a set of ordered points in time which can be linked to elements to mark a temporal alignment in one or more texts.</desc>
   <desc versionDate="2007-12-20" xml:lang="ko">해당 텍스트의 시간 정렬을 생성하기 위해 구어 텍스트의 요소들이 연결될 수 있는 시간의 순서로 정렬된 지점의 집합을 제시한다.</desc>
   <desc versionDate="2007-05-02" xml:lang="zh-TW">提供一組整齊的時間順序點，可與口說文本的元素相連結，以建立該文本的時間組序。</desc>
   <desc versionDate="2008-04-05" xml:lang="ja">時間的なまとまりを示すために、発話テキストの要素をリンクすることがで きる、時間軸上の順序付き時点の集合を示す。</desc>
@@ -46,7 +46,7 @@
       </remarks>
     </attDef>
     <attDef ident="unit" usage="opt">
-      <desc versionDate="2005-01-14" xml:lang="en">specifies the unit of time corresponding to the <att>interval</att> value of the timeline or of its constituent points in time.</desc>
+      <desc versionDate="2005-01-14" xml:lang="en">specifies a unit of time corresponding to the <att>interval</att> value of the timeline or of its constituent points in time.</desc>
       <desc versionDate="2007-12-20" xml:lang="ko">시간선상의 <att>interval</att> 값에 일치하는 시간 또는 시간 구성성분 지점의 단위를 명시한다.</desc>
       <desc versionDate="2007-05-02" xml:lang="zh-TW">指出符合時間進程屬性<att>interval</att>的屬性值或是符合其接續時間點的時間單位。</desc>
       <desc versionDate="2008-04-05" xml:lang="ja">時間軸を構成する属性<att>interval</att>の値に対応する、時間単位 を特定する。</desc>
@@ -55,28 +55,11 @@
       <desc versionDate="2007-01-21" xml:lang="it">specifica l'unità temporale corrispondente al valore dell'attributo <att>interval</att> della scala temporale o dei suoi punti costitutivi.</desc>
       <datatype><dataRef key="teidata.enumerated"/></datatype>
       <valList type="semi">
-        <valItem ident="d">
-          <gloss versionDate="2005-08-28" xml:lang="en">days</gloss>
-          <gloss versionDate="2007-06-12" xml:lang="fr">jours</gloss>
-          <gloss versionDate="2007-11-06" xml:lang="it">giorni</gloss>
-          <gloss versionDate="2007-05-04" xml:lang="es">días</gloss>
+        <valItem ident="akshara">
+          <gloss versionDate="2026-12-28" xml:lang="en">rhythmic pulse or syllabic time unit in Indian tala music</gloss>
         </valItem>
-        <valItem ident="h">
-          <gloss versionDate="2005-08-28" xml:lang="en">hours</gloss>
-          <gloss versionDate="2007-06-12" xml:lang="fr">heures</gloss>
-          <gloss versionDate="2007-11-06" xml:lang="it">ore</gloss>
-          <gloss versionDate="2007-05-04" xml:lang="es">horas</gloss>
-        </valItem>
-        <valItem ident="min">
-          <gloss versionDate="2007-07-04" xml:lang="en">minutes</gloss>
-          <gloss versionDate="2008-04-06" xml:lang="es">minutos</gloss>
-          <gloss versionDate="2007-11-06" xml:lang="it">minuti</gloss>
-        </valItem>
-        <valItem ident="s">
-          <gloss versionDate="2005-08-28" xml:lang="en">seconds</gloss>
-          <gloss versionDate="2007-06-12" xml:lang="fr">secondes</gloss>
-          <gloss versionDate="2007-11-06" xml:lang="it">secondi</gloss>
-          <gloss versionDate="2007-05-04" xml:lang="es">segundos</gloss>
+        <valItem ident="bar">
+          <gloss versionDate="2026-12-28" xml:lang="en">a metrical segment of music defined by a fixed number of beats</gloss>
         </valItem>
         <valItem ident="ms">
           <gloss versionDate="2005-08-28" xml:lang="en">milliseconds</gloss>
@@ -84,11 +67,19 @@
           <gloss versionDate="2007-11-06" xml:lang="it">millesimi di secondo</gloss>
           <gloss versionDate="2007-05-04" xml:lang="es">milésimas de segundo</gloss>
         </valItem>
+        <valItem ident="uinal">
+          <gloss versionDate="2026-12-28" xml:lang="en">uinal: a 20-day period in the Maya Long Count calendar: a Mayan month.</gloss>
+        </valItem>
+        <valItem ident="tun">
+          <gloss versionDate="2026-12-28" xml:lang="en">tun: 360 days or 18 uinals: used in the base 20 Maya Long Count calendar for historical chronologies on monuments, not for seasonal or agricultural notations.</gloss>
+        </valItem>
       </valList>
+      <remarks ident="timeline-attr.unit-remarks" versionDate="2026-12-28" xml:lang="en">
+        <p>The unit attribute should not be applied when the interval attribute value is expressed according to the teidata.interval datatype.</p></remarks>
     </attDef>
     <attDef ident="interval" usage="opt">
       <desc versionDate="2013-11-20" xml:lang="en">specifies a time
-      interval either as a positive integral value or using one of a
+      interval as a duration value or using one of a
       set of predefined codes.</desc>
       <desc versionDate="2007-12-20" xml:lang="ko">시구간의 수치 비율을 명시한다.</desc>
       <desc versionDate="2007-05-02" xml:lang="zh-TW">指明時間區段中的數值部份</desc>
@@ -96,7 +87,8 @@
       <desc versionDate="2007-06-12" xml:lang="fr">spécifie la partie numérique d'un intervalle de temps.</desc>
       <desc versionDate="2007-05-04" xml:lang="es">indica los componentes numéricos de un intervalo de tiempo.</desc>
       <desc versionDate="2007-01-21" xml:lang="it">indica la componente numerica di un intervallo temporale.</desc>
-      <datatype><dataRef key="teidata.interval"/></datatype>
+      <datatype>
+        <dataRef key="teidata.interval"/></datatype>
       <remarks ident="timeline-attr.interval-remarks" versionDate="2005-10-12" xml:lang="en">
         <p>The value <val>irregular</val> indicates uncertainty about all the intervals in the timeline; the value <val>regular</val> indicates that all the intervals are evenly spaced, but the size of the intervals is not known; numeric values indicate evenly spaced values of the size specified. If individual points in time in the timeline are given different values for the <att>interval</att> attribute, those values locally override the value given in the timeline.</p>
       </remarks>
