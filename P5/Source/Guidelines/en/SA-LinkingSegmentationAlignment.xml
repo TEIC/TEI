@@ -1706,9 +1706,9 @@ attribute. Alternatively, a <gi>linkGrp</gi> could be used in the same
 way as above.</p></div>
 <div type="div3" xml:id="SASYMP">
 <head>Placing Synchronous Events in Time</head>
-<p>A synchronous alignment specifies which points in a spoken text occur
+<p>A synchronous alignment specifies which events occur
 at the same time, and the order in which they occur, but does not say at
-what time those points actually occur. If that information is available
+what time those events actually occur. If that information is available
 to the encoder it can be represented by means of the <gi>when</gi> and
 <gi>timeline</gi> elements, whose description and attributes are the
 following:
@@ -1717,13 +1717,12 @@ following:
 by means of the <att>absolute</att> attribute, whose value is a string
 which specifies a particular time, or indirectly by means of the
 <att>since</att> attribute, which points to another <gi>when</gi>. If
-the <att>since</att> is used, then the <att>interval</att> and
-<att>unit</att> attributes should also be used to indicate the amount of
-time that has elapsed since the time specified by the element pointed to
-by the <att>since</att> attribute; the value <val>-1</val>
-can be given to indicate that the interval is unknown.</p>
+the <att>since</att> is used, then the <att>interval</att> attribute should also be used 
+(with the <att>unit</att> attribute if the value of <att>interval</att> is not expressed using the w3c datatype)
+to indicate the amount of time that has elapsed since the time specified by the element pointed to
+by the <att>since</att> attribute.</p>
 <p>If the <gi>when</gi> elements are uniformly spaced in time, then the
-<att>interval</att> and <att>unit</att> values need be given once in the
+<att>interval</att> and <att>unit</att> values need to be given only once in the
 <gi>timeline</gi>, and not repeated in any of the <gi>when</gi>
 elements. If the intervals vary, but the units are all the same, then
 the <att>unit</att> attribute alone can be given in the
