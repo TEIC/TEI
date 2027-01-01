@@ -681,6 +681,16 @@
     </script>
     <!-- MT 2026-10 Defer loading the main.js script so it doesn't block the display of HTML pages in case tei-c.org is unavailable -->
      <script src="https://tei-c.org/js/main.js" defer="defer"></script>
+     <!-- attempt to load teic.css from the live website only after the page is loaded -->
+     <script>
+      window.addEventListener("load", function () {
+        var css = document.createElement("link");
+        css.rel = "stylesheet";
+        css.href = "https://tei-c.org/css/teic.css";
+        var first = document.querySelector('link[rel="stylesheet"]');
+        first.parentNode.insertBefore(css, first);
+      });
+    </script>
 
     <xsl:call-template name="jsForOdds"/>
 
